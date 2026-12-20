@@ -41,3 +41,7 @@ out/
 
 ### Database files ###
 *.db
+
+### Secrets locaux ###
+tls/*.pem
+.env
