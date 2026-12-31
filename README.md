@@ -23,7 +23,7 @@ Corriger les failles d'une application existante sans la réécrire, et automati
 - `.github/workflows/security.yml` (lancement manuel) : OSV-Scanner sur les dépendances et Semgrep sur le code, résultats envoyés en SARIF dans l'onglet Security de GitHub.
 - `.github/workflows/pr-security.yml` (à chaque pull request) : analyse différentielle, seules les nouvelles failles introduites par la PR sont remontées.
 - `.semgrep/` : règle Semgrep écrite pour ce projet (taint mode), qui suit un `@RequestParam` jusqu'à `String.format` (XSS, CWE-79).
-- `VulnerableController.java` et la dépendance `xerces 2.3.0` sont ajoutés volontairement pour vérifier que le pipeline les détecte.
+- `VulnerableController.java` contient volontairement une XSS, pour vérifier que Semgrep la signale. La [pull request 1](https://github.com/lyndabenbekkou/booking-epita/pull/1) a servi à tester le pipeline avec une dépendance vulnérable (`xerces 2.3.0`), retirée depuis.
 
 ## Technologies
 
@@ -68,4 +68,4 @@ src/main/resources/                  configuration et templates Thymeleaf
 
 - La console H2 reste activée et exclue de la protection CSRF : à couper hors développement.
 - Les comptes sont en mémoire, pas en base.
-- Les ajouts de test du pipeline (`VulnerableController2.java` déclare une classe déjà existante, et `xerces` n'est pas dans `gradle.lockfile`) empêchent la compilation tant qu'ils ne sont pas retirés.
+- La route `/xss` est vulnérable par choix : ne pas déployer l'application telle quelle.
