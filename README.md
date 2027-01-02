@@ -10,7 +10,7 @@ Ce qui a été corrigé :
 - cookie de session en `SameSite=Strict`
 - numéros de carte chiffrés en base (AES-GCM) et masqués à l'affichage
 
-Côté CI, Semgrep et OSV-Scanner analysent chaque pull request et ne remontent que les nouvelles failles. Il y a aussi une règle Semgrep maison pour les XSS dans `.semgrep/`. La [PR 1](https://github.com/lyndabenbekkou/booking-epita/pull/1) a servi à tester tout ça avec une dépendance vulnérable.
+Côté CI, Semgrep et OSV-Scanner analysent chaque pull request et ne remontent que les nouvelles failles. Il y a aussi une règle Semgrep maison pour les XSS dans `.semgrep/`. Je l'ai testé avec une dépendance vulnérable, retirée depuis.
 
 ## Lancer
 
